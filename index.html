@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>藏起来的大鹅 · 3D 消除小游戏</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <canvas id="game-canvas"></canvas>
+  </main>
+
+  <header id="hud">
+    <button class="round-btn" id="btn-pause" type="button" title="暂停" aria-label="暂停">
+      <span class="pause-bars"><i></i><i></i></span>
+    </button>
+    <div class="hud-info">
+      <span id="levelChip">选择关卡</span>
+      <em>·</em>
+      <span id="remainChip">剩余 —</span>
+      <em>·</em>
+      <span id="timeChip">00:00</span>
+    </div>
+    <div class="hud-right">
+      <button class="round-btn" id="btn-sound" type="button" title="音效开关" aria-label="音效开关"><span id="soundIcon">🔊</span></button>
+      <button class="round-btn" id="btn-restart" type="button" title="重开本关" aria-label="重开本关"><span>↻</span></button>
+    </div>
+  </header>
+
+  <div id="toast"></div>
+
+  <footer id="bottom">
+    <div id="tray" aria-label="卡槽"></div>
+    <div id="tools">
+      <button class="tool" id="btn-undo" type="button" title="把最后放进去的物品移回锅里">
+        <span class="ico">↩️</span><span class="lbl">移出</span><b class="badge" id="badge-undo">2</b>
+      </button>
+      <button class="tool" id="btn-hint" type="button" title="高亮一个能凑齐的物品">
+        <span class="ico">🧲</span><span class="lbl">凑齐</span><b class="badge" id="badge-hint">3</b>
+      </button>
+      <button class="tool" id="btn-shuffle" type="button" title="把锅里的东西晃一晃（也可以摇手机）">
+        <span class="ico">🌀</span><span class="lbl">打乱</span><b class="badge" id="badge-shuffle">2</b>
+      </button>
+    </div>
+  </footer>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="card" id="overlay-card"></div>
+  </div>
+</div>
+
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
